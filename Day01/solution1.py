@@ -1,6 +1,6 @@
 from pathlib import Path
 
-def submit_relative_path() -> str:
+def submit_relative_path() -> Path:
     return Path(__file__).parent / input("Submit relative path to file:")
 
 def find_three_most_common_ids(text_relative_path: str) -> list[int]:
