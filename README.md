@@ -6,6 +6,7 @@ A small side project made for fun, learning, and improving my problem-solving sk
 
 ## Repository Structure
 
+```text
 Advent-of-Code-2026/
 │
 ├── main.py
@@ -17,16 +18,17 @@ Advent-of-Code-2026/
 ├── Day01/
 │   ├── __init__.py
 │   ├── README.md
-│   ├── input.txt       # not tracked by Git
+│   ├── input.txt          # not tracked by Git
 │   ├── solution1.py
 │   └── solution2.py
 │
 ├── ...
 │
 ├── requirements.txt
-├── .env                # not tracked by Git
+├── .env                   # not tracked by Git
 ├── .gitignore
 └── README.md
+```
 
 ## Structure Overview
 
