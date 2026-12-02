@@ -6,37 +6,27 @@ A small side project made for fun, learning, and improving my problem-solving sk
 
 ## Repository Structure
 
-```text
 Advent-of-Code-2026/
 │
 ├── main.py
 │
+├── utils/
+│   ├── __init__.py
+│   └── downloader.py
+│
 ├── Day01/
 │   ├── __init__.py
 │   ├── README.md
-│   ├── input.txt
-│   ├── solution1.py
-│   └── solution2.py
-│
-├── Day02/
-│   ├── __init__.py
-│   ├── README.md
-│   ├── input.txt
+│   ├── input.txt       # not tracked by Git
 │   ├── solution1.py
 │   └── solution2.py
 │
 ├── ...
 │
-├── Day12/
-│   ├── __init__.py
-│   ├── README.md
-│   ├── input.txt
-│   ├── solution1.py
-│   └── solution2.py
-│
+├── requirements.txt
+├── .env                # not tracked by Git
 ├── .gitignore
 └── README.md
-```
 
 ## Structure Overview
 
@@ -44,13 +34,38 @@ Advent-of-Code-2026/
 - `DayXX/` – directory containing solutions and input data for each day.
 - `__init__.py` – marks each day directory as a Python package.
 - `README.md` – link to the corresponding day's Advent of Code challenge.
-- `input.txt` – input data for the corresponding day.
+- `input.txt` – input data for the corresponding day (not tracked by Git).
 - `solution1.py` – solution for Part 1.
 - `solution2.py` – solution for Part 2.
+- `utils/` – directory containing utility modules.
+- `downloader.py` – handles downloading and saving puzzle input data.
+- `.env` – stores the Advent of Code session token (not tracked by Git).
+- `requirements.txt` – lists the required Python dependencies.
 
 ## Input Files
 
-Personal puzzle input files (`input.txt`) are excluded from this repository via `.gitignore`. To run the solutions, place your own input files in the corresponding `DayXX/` directories.
+Personal puzzle input files (`input.txt`) are excluded from this repository via `.gitignore`.
+
+The program can download input files automatically using the Advent of Code session token stored in a local `.env` file.
+
+### Setting up automatic downloads
+
+1. Install the required dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Log in to [Advent of Code](https://adventofcode.com/).
+3. Open your browser's Developer Tools (F12).
+4. Navigate to the **Application** tab (Chrome/Edge).
+5. Under **Storage → Cookies**, select `https://adventofcode.com`.
+6. Find the cookie named `session` and copy its value.
+7. Create a `.env` file in the repository root and add:
+
+   ```env
+   AOC_SESSION=your_session_token
+   ```
+
+**Important:** Keep your session token private. Do not share it or commit your `.env` file to Git.
 
 ## How to Run
 
@@ -67,3 +82,5 @@ python3 main.py
 - Python 3
 - pathlib
 - importlib
+- requests
+- python-dotenv
